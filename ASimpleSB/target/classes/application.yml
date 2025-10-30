@@ -2,4 +2,4 @@ spring:
   application:
     name: ASimpleSB
 server:
-  port: 5432
+  port: 8081
