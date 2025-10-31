@@ -10,10 +10,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@Controller
+@RestController
 @RequiredArgsConstructor //필수 -상속, 생성자 // 인터페이스 구현 클래스가 여러개면 찾아가는 옵션을 넣어줘야됨.
 public class CustomerRestController {
 //  @Qualifier("customerServiceImpl")
@@ -22,7 +23,6 @@ public class CustomerRestController {
     // 특증 고객의 정보를 확인할려고 한다. api/customer?customerId=soo8848
     // 뭐로 넘길것이냐 view or json
     @GetMapping("api/customer/{customerId}")
-    @ResponseBody
     public ResponseEntity<CustomerResponse> getCustomer(@PathVariable String customerId) {
         //Service
 //        CustomerService customerService = new CustomerServiceImpl();
