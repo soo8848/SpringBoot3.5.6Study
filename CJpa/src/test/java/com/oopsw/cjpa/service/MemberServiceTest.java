@@ -22,4 +22,9 @@ class MemberServiceTest {
     void addMember() {
         memberService.addMember("soo848",300);
     }
+
+    @Test
+    void updateMember() {
+        memberService.updatePoint("soo848",300);
+    }
 }

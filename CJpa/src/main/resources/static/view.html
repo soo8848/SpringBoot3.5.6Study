@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>단순 데이터를 매핑하는 경우</title>
+</head>
+<body>
+    <h1>static/view.html = Rest API를 처리하기 위한 UI</h1>
+스태틱에 넣어놓으면 주소를 치고 들어갈 수 있어서 보안에 안좋다.
+모든 행동을 fetch페치나 axios엑시오스 로 한다고 하면 static에 html다 넣어도 상관없긴하다.
+
+    <button id="getMember">GET</button>
+    <button id="addMember">POST</button>
+    <button id="updateMember">PUT</button>
+    <button id="deleteMember">DELETE</button>
+    <div></div>
+</body>
+<script>
+    let divView=document.querySelector("div");
+    document.getElementById("getMember").addEventListener('click', () => {
+        // alert("GET");
+        fetch("http://127.0.0.1:5432/members", {
+            method: "get"
+        }).then(response => { //전달 받는상황
+            return response.json(); // 이 return 때문에 다음.then()이 실행된다.
+        }).then(data => {     // 데이터를 받는 상황
+            let m = "";
+            for (const m1 in data) {
+                m += (data[m1].memberId + " " + data[m1].point + "<br>");
+            }
+            divView.innerHTML = m;
+        }).catch(error => {   // 에러를 받는 상황
+            //     console.error("get message :"+ error);
+            // }); //fetch는 일종의 프레임워크다. get은 오류가 나도 브라우저에서 catch가 안된다.
+            // divView.innerHTML = "members";
+        });
+    });
+    document.getElementById("addMember").addEventListener('click', () => {
+        //{memberId" : "ppp", "point":"10"}
+        fetch("http://127.0.0.1:5432/member", {
+            method : "post",
+            headers : {
+                "Content-Type": "application/json"
+            },
+            body : JSON.stringify({
+                memberId : "ppp5", point:"10"
+            })
+        }).then(response =>{
+            return response.json();
+        }).then(data =>{
+            if (data.message === 'add member success')
+            divView.innerHTML = "회원등록이 완료.";
+        }).catch();
+       divView.innerHTML ="회원 등록 OK";
+    });
+</script>
+</body>
+</html>

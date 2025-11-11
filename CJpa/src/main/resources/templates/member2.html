@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Member2</title>
+</head>
+<body>
+  <h1>parameter Data Churi</h1>
+  <div th:text="${name}"></div>
+  <div th:text="${param.name}"></div>
+<!--&lt;!&ndash;  <div th:text="${user.name}"></div>&ndash;&gt; memberVo에 name이 아니라 memberId가 들어있어서 오류발생.-->
+  <div th:text="${user}"></div>
+  <div th:text="${user.memberId}"></div>
+  <div th:text="${param.n}"></div>
+</body>
+</html>

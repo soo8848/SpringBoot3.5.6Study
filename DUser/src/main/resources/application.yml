@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: DUser
+  security:
+    user:
+      name: admin
+      password: 1234
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    url: jdbc:mariadb://localhost:3306/mydb
+    username: mydbid
+    password: mydbpw
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+    generate-ddl: true
+
+server:
+  port: 5432

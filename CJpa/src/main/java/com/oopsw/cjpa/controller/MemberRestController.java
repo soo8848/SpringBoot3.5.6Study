@@ -2,15 +2,14 @@ package com.oopsw.cjpa.controller;
 
 import com.oopsw.cjpa.domain.MemberRequest;
 import com.oopsw.cjpa.service.MemberService;
+import com.oopsw.cjpa.vo.MemberVO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RequiredArgsConstructor
@@ -21,7 +20,7 @@ public class MemberRestController {
     private final MemberService memberService;
 
     //회원 등록
-    @PostMapping
+    @PostMapping("member")
     public ResponseEntity<Map<String,String>> createMember(@RequestBody MemberRequest request) {
         try {
             // 서비스에서 insert 시도 (void 메서드)
@@ -42,6 +41,28 @@ public class MemberRestController {
 //        memberService.addMember(request.getMemberId(), request.getPoint());
 //        return ResponseEntity.status(HttpStatus.CREATED).build();
 //        return ResponseEntity.ok().body(Map.of("message", "add member success"));
+    }
+    //회원포인트수정
+    @PutMapping("/member")
+    public ResponseEntity<Map<String,String>> putMember(@RequestBody Map<String, String> member) {
+//        try {
+            memberService.updatePoint(member.get("memberId").toString(),
+                    Integer.parseInt(member.get("updatePoint").toString()));
+            return ResponseEntity.ok().body(Map.of("message", "update member success"));
+//        } catch (Exception e) {
+//            return ResponseEntity.status(400).body(Map.of("message", "update member failed"));
+//        }
+        }
+
+        //회원정보 삭제
+
+    //특정회원 포인트 확인
+
+    //모든 회원 정보 확인
+    @GetMapping("/members")
+    public List<MemberVO> getMembers() {
+//    public ResponseEntity<List<MemberVO>> getMembers() { // 어짜피 상태코드는 실패하든 성공하든 200으로 반환된다. 즉, ResponseEntity를 할 필요없다.
+        return memberService.getMembers();
     }
 
 }

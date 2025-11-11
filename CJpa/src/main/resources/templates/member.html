@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+</head>
+<body>
+    <h1>template/member.html</h1>
+주소창 치고 들어가는건 무조건 static을 찾는다.
+{"message":"No static resource member.html."}
+
+<p th:text="${name}">여기에 들어온건 무시하고 $변수가 들어온다. 이 자리에 이거 들어가요. 서버에서 체인지되요. 할때 편하다.</p>
+<p th:text="${session}">X</p>
+<p th:text="${param}">요거는 리퀘스트 데이터</p>
+<p th:text="${param.q}">jsp와 완전히 똑같은건 아니고 비슷하다.</p>
+</body>
+</html>
