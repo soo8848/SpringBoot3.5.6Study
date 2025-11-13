@@ -1,14 +1,19 @@
 package com.oopsw.duser.controller;
 
+import com.oopsw.duser.auth.PrincipalDetails;
 import com.oopsw.duser.service.UserService;
 import com.oopsw.duser.service.UserVo;
 import lombok.RequiredArgsConstructor;
 import lombok.ToString;
+import org.springframework.security.access.annotation.Secured;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+
+import java.security.Principal;
 
 @RequiredArgsConstructor
 @Controller
@@ -55,13 +60,24 @@ public class indexController {
     }
 
     @PostMapping("/join")
-    @ResponseBody
     public String join(UserRequest userRequest) {
-return "결과:" + userService.join(UserVo.builder()
+    if (userService.join(UserVo.builder()
         .username(userRequest.getUsername())
         .password(userRequest.getPassword())
         .email(userRequest.getEmail())
-        .build());
+        .build()))
+        return "redirect:/loginView";
+    return "redirect:/joinView";
 //        return userRequest.toString();
+
+        // springboot controller 페이지 이동 구글링
+        // 포워드 서버 내에서 페이지 이동 -> URL에 페이지가 그대로 떠?
+    }
+
+    @Secured("ROLE_USER")
+    @GetMapping("user_data")
+    @ResponseBody
+    public String getUserData(@AuthenticationPrincipal PrincipalDetails pd) {
+        return "user_data =" + pd.getUser();
     }
 }

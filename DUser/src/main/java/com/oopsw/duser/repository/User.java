@@ -5,11 +5,20 @@ import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import java.sql.Timestamp;
 
+//@Builder는 "기본 생성자"를 만들지 않아요
+//Lombok의 @Builder는 내부적으로
+//"모든 필드를 받는 생성자"를 호출할 뿐,
+//기본 생성자(User()) 를 새로 만들진 않습니다.
 
-@Setter
-@NoArgsConstructor
+//@Entity(JPA)는 “기본 생성자”가 필요하고,
+//@Builder(Lombok)는 “모든 인자를 받는 생성자”가 필요하기 때문.
+
+@ToString
 @Getter
 @Entity
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Builder
+@AllArgsConstructor // 이렇게만 구성해주면 밑에 명시적으로 표현해준것과 동일한 표현.
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,12 +32,12 @@ public class User {
     @CreationTimestamp
     private Timestamp createdAt;
 
-    @Builder
-    public User(String username, String password, String email, String role) {
-        this.username = username;
-        this.password = password;
-        this.email = email;
-        this.role = role;
-    }
+//    @Builder //명시적으로 표현해주기.
+//    public User(String username, String password, String email, String role) {
+//        this.username = username;
+//        this.password = password;
+//        this.email = email;
+//        this.role = role;
+//    }
 
 }
